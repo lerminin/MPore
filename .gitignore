@@ -1,2 +1,3 @@
 .snakemake/
-
+MPore/logs/
+MPore/MPore_results/
