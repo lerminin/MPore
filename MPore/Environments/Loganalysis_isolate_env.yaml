@@ -2,7 +2,7 @@ name: Loganalysis_isolate_env
 channels:
   - conda-forge
   - bioconda
-  - defaults
+  - nodefaults
 dependencies:
   - r-jsonlite=1.8.7
   - r-dplyr=1.1.3

@@ -1,8 +1,8 @@
 name: Heatmap_env
 channels:
-  - defaults
   - conda-forge
   - bioconda
+  - nodefaults
 dependencies:
   - r-pheatmap=1.0.12
   - r-dplyr=1.1.3

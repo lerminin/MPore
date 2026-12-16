@@ -2,6 +2,6 @@ name: prokka_env
 channels:
   - bioconda
   - conda-forge
-  - defaults
+  - nodefaults
 dependencies:
   - prokka=1.14.6

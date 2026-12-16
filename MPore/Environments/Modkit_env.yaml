@@ -2,9 +2,9 @@ name: Modkit_env
 channels:
   - conda-forge
   - bioconda
-  - defaults
+  - nodefaults
 dependencies:
-  - python=3.9
+  - python=3.11
   - ont-modkit=0.4.1
   - samtools=1.21
   - pandas=2.3.3

@@ -2,6 +2,6 @@ name: dorado_env
 channels:
   - bioconda
   - conda-forge
-  - defaults
+  - nodefaults
 dependencies:
   - samtools=1.21

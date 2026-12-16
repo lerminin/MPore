@@ -1,8 +1,8 @@
 name: Rho_4518VA_env
 channels:
-  - defaults
   - conda-forge
   - bioconda
+  - nodefaults
 dependencies:
   - python=3.9
   - ont-modkit=0.4.1
