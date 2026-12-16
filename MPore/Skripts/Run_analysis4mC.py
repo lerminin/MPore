@@ -270,7 +270,7 @@ def main():
         chunk_size = 100000  
         Barcode06_Wig_5mC = pd.DataFrame()
         
-        for chunk in pd.read_csv(row['Bed_data'], sep='\t', header=None, chunksize=chunk_size):
+        for chunk in pd.read_csv(row['Bed_data'], sep='\t', header=None, chunksize=chunk_size, dtype={0: str}):
             chunk = chunk.reset_index(drop=True)
             
             if chunk[9].apply(lambda x: isinstance(x, str)).any():

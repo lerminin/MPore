@@ -206,7 +206,7 @@ def main():
     matched_files_5mC.sort()
     for file_path in matched_files_5mC:
         try:
-            df = pd.read_csv(file_path, low_memory=False)
+            df = pd.read_csv(file_path, low_memory=False, dtype={'Contig': str})
             df = df[df['Score1'] != '/']
             df['Score1'] = pd.to_numeric(df['Score1'], errors='coerce')
             dataframes_list.append(df)
@@ -222,7 +222,7 @@ def main():
     column_names = ['sample', 'start', 'end', 'name', 'score', 'strand', 'tstart', 'tend', 'color', 'coverage', 'frequence', 'modified', 'canonical', 'other_mod','delted','failed','substitution','No_call']
     for file_path in matched_files_bed:
         try:
-            df = pd.read_csv(file_path, sep= '\t', header=None, names=column_names)
+            df = pd.read_csv(file_path, sep= '\t', header=None, names=column_names, dtype={'sample': str, 'name': str})
             df = df[df['name']== '21839']
             df['score'] = pd.to_numeric(df['score'], errors='coerce')
             dataframes_list_bed.append(df)
