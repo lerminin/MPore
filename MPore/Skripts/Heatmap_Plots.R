@@ -479,8 +479,8 @@ cat("[INFO] if number of motifs is > 30 please consider all batched plots for re
 batch_size <- 30
 n_batches <- ceiling(n_motifs / batch_size)
 
-head(data_4mC)
-head(data_6mA)
+#head(data_4mC)
+#head(data_6mA)
 if (exists("data_4mC")) {
   str(data_4mC)
   cat("class(data_4mC$Methylation_Score):", class(data_4mC$Methylation_Score), "\n")
@@ -497,7 +497,7 @@ if (exists("data_5mC")) {
   cat("unique(data_5mC$Methylation_Score):", unique(data_5mC$Methylation_Score), "\n\n")
 }
 panel_B_list <- vector("list", n_batches)
-for (i in 1:n_batches) {
+for (i in seq_len(n_batches)) {
   batch_motifs <- unique_motifs[((i-1)*batch_size + 1) : min(i*batch_size, n_motifs)]
   batch_motifs_factor <- factor(batch_motifs, levels = batch_motifs)
   cat("[INFO] working on batch", i,"...")
@@ -815,7 +815,7 @@ final_df <- final_df %>%
          E_value_label = ifelse(is.na(E_value), "not found", NA))
 
 Panel_A_list <- vector("list",n_batches)
-for (i in 1:n_batches) {
+for (i in seq_len(n_batches)) {
   cat("[INFO] working on batch", i,"...")
   batch_motifs <- unique_motifs[((i-1)*batch_size + 1) : min(i*batch_size, n_motifs)]
   final_df_batched <- final_df[final_df$marked_motif %in% batch_motifs, ]
@@ -905,7 +905,7 @@ for (isolate in isolates) {
     mutate(beta_coefficient = ifelse(beta_coefficient < 0.1, 0, beta_coefficient)) %>%
     distinct(Grouped_Enzyme, .keep_all = TRUE)
   
-  for (i in 1:n_batches) {
+  for (i in seq_len(n_batches)) {
     cat("[INFO] working on batch", i,"...")
     batch_motifs <- unique_motifs[((i-1)*batch_size + 1) : min(i*batch_size, n_motifs)]
     df_look_batched <- df_look[df_look$Motif.x %in% batch_motifs, ]
