@@ -1,0 +1,9 @@
+input_csv: ../samplesheet.csv
+output_dir: MPore_results
+user_motif_list: Motifs.txt
+tsv_data: TSV_Enzyme.csv
+tsv_rebase_data: TSV_REBASE_data.tsv
+split: true
+log_analysis: true
+mode: 1
+heatmap: true
